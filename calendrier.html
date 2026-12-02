@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calendrier While Dentsu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion : un cadeau d'agence, chaleureux et précis
+   IDEA un vrai calendrier de l'avent dont chaque case cache une recherche de la famille Noël
+   PICTURE la grille de 13 portes, elle-même le contenu, sur un fond de sapin
+   COLOUR vert sapin profond, papier blanc, rouge baie pour l'accent, or pâle pour les numéros
+   TYPE Inter seul, charte While : titres 400 avec mot fort en 600, chiffres 600 serrés
+   LAYOUT titre en bandeau, grille 5 colonnes au laptop, 3 à 720px, 2 sur téléphone */
+:root{color-scheme:dark;--bg:#0c3326;--blue:#1d3ff5;--paper:#FFFFFF;--cream:#f6efdf;--ink:#101318;--muted:#5A6472;--mark:#FFE24D;--serp:#0B7A3E;--red:#d62839;--gold:#f2d28b;--line:#E3E7EC;--snow:#ffffff}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background-color:var(--bg);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300' viewBox='0 0 300 300'%3E%3Cg opacity='.2'%3E%3Ccircle cx='50' cy='50' r='24' fill='none' stroke='%238fc4a2' stroke-width='1.2'/%3E%3Cellipse cx='74.0' cy='50.0' rx='5' ry='2' transform='rotate(60 74.0 50.0)' fill='none' stroke='%238fc4a2' stroke-width='1.2'/%3E%3Cellipse cx='72.6' cy='58.2' rx='5' ry='2' transform='rotate(80 72.6 58.2)' fill='none' stroke='%238fc4a2' stroke-width='1.2'/%3E%3Cellipse cx='68.4' cy='65.4' rx='5' ry='2' transform='rotate(100 68.4 65.4)' fill='none' stroke='%238fc4a2' stroke-width='1.2'/%3E%3Cellipse cx='62.0' cy='70.8' rx='5' ry='2' transform='rotate(120 62.0 70.8)' fill='none' stroke='%238fc4a2' stroke-width='1.2'/%3E%3Cellipse cx='54.2' cy='73.6' rx='5' ry='2' transform='rotate(140 54.2 73.6)' fill='none' stroke='%238fc4a2' stroke-width='1.2'/%3E%3Cellipse cx='45.8' cy='73.6' rx='5' ry='2' transform='rotate(160 45.8 73.6)' fill='none' stroke='%238fc4a2' stroke-width='1.2'/%3E%3Cellipse cx='38.0' cy='70.8' rx='5' ry='2' transform='rotate(180 38.0 70.8)' fill='none' stroke='%238fc4a2' stroke-width='1.2'/%3E%3Cellipse cx='31.6' cy='65.4' rx='5' ry='2' transform='rotate(200 31.6 65.4)' fill='none' stroke='%238fc4a2' stroke-width='1.2'/%3E%3Cellipse cx='27.4' cy='58.2' rx='5' ry='2' transform='rotate(220 27.4 58.2)' fill='none' stroke='%238fc4a2' stroke-width='1.2'/%3E%3Cellipse cx='26.0' cy='50.0' rx='5' ry='2' transform='rotate(240 26.0 50.0)' fill='none' stroke='%238fc4a2' stroke-width='1.2'/%3E%3Cellipse cx='27.4' cy='41.8' rx='5' ry='2' transform='rotate(260 27.4 41.8)' fill='none' stroke='%238fc4a2' stroke-width='1.2'/%3E%3Cellipse cx='31.6' cy='34.6' rx='5' ry='2' transform='rotate(280 31.6 34.6)' fill='none' stroke='%238fc4a2' stroke-width='1.2'/%3E%3Cellipse cx='38.0' cy='29.2' rx='5' ry='2' transform='rotate(300 38.0 29.2)' fill='none' stroke='%238fc4a2' stroke-width='1.2'/%3E%3Cellipse cx='45.8' cy='26.4' rx='5' ry='2' transform='rotate(320 45.8 26.4)' fill='none' stroke='%238fc4a2' stroke-width='1.2'/%3E%3Cellipse cx='54.2' cy='26.4' rx='5' ry='2' transform='rotate(340 54.2 26.4)' fill='none' stroke='%238fc4a2' stroke-width='1.2'/%3E%3Cellipse cx='62.0' cy='29.2' rx='5' ry='2' transform='rotate(360 62.0 29.2)' fill='none' stroke='%238fc4a2' stroke-width='1.2'/%3E%3Cellipse cx='68.4' cy='34.6' rx='5' ry='2' transform='rotate(380 68.4 34.6)' fill='none' stroke='%238fc4a2' stroke-width='1.2'/%3E%3Cellipse cx='72.6' cy='41.8' rx='5' ry='2' transform='rotate(400 72.6 41.8)' fill='none' stroke='%238fc4a2' stroke-width='1.2'/%3E%3Cg transform='translate(50 76) scale(0.7)' fill='none' stroke='%23ef7b86' stroke-width='2.29' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M0 0C-8-12-22-12-20-2C-18 6-6 4 0 0Z'/%3E%3Cpath d='M0 0C8-12 22-12 20-2C18 6 6 4 0 0Z'/%3E%3Cpath d='M-1 1C-5 8-9 14-12 20'/%3E%3Cpath d='M1 1C5 8 9 14 12 20'/%3E%3Ccircle r='2.5'/%3E%3C/g%3E%3Cg transform='translate(150 22) rotate(-15)' fill='none' stroke='%23ef7b86' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M0 34V0C0-9 14-9 14 0V4'/%3E%3Cpath d='M-1 28l3-3M-1 20l3-3M-1 12l3-3M-1 4l3-3M4-6l3 2M10-6l2 4'/%3E%3C/g%3E%3Cpath d='M225 60L236.0 60.0 M225 60L232.8 67.8 M225 60L225.0 71.0 M225 60L217.2 67.8 M225 60L214.0 60.0 M225 60L217.2 52.2 M225 60L225.0 49.0 M225 60L232.8 52.2 M225 60L230.1 62.1 M225 60L227.1 65.1 M225 60L222.9 65.1 M225 60L219.9 62.1 M225 60L219.9 57.9 M225 60L222.9 54.9 M225 60L227.1 54.9 M225 60L230.1 57.9' stroke='%238fc4a2' stroke-width='1.4' stroke-linecap='round'/%3E%3Cg transform='translate(270 140)' fill='none' stroke='%238fc4a2' stroke-width='1.3'%3E%3Cpath d='M0-30V-14'/%3E%3Crect x='-3' y='-14' width='6' height='4'/%3E%3Cpath d='M0-10C-10-10-12 2-6 10L0 18L6 10C12 2 10-10 0-10Z'/%3E%3Cpath d='M-9 0C-3 3 3 3 9 0M-7 7C-2 9 2 9 7 7'/%3E%3C/g%3E%3Cg transform='translate(130 140)' fill='none' stroke='%238fc4a2' stroke-width='1.3' stroke-linejoin='round'%3E%3Cpath d='M0-30L-9-16H-4L-14 0H-6L-18 16H18L6 0H14L4-16H9Z'/%3E%3Cpath d='M-2 16v7h4v-7'/%3E%3Cpath d='M0-36l1.5 3 3 .5-2 2 .5 3-3-1.5-3 1.5.5-3-2-2 3-.5Z' stroke='%7BR%7D'/%3E%3C/g%3E%3Cg transform='translate(40 170)' fill='none' stroke='%23ef7b86' stroke-width='1.4'%3E%3Crect x='-13' y='-8' width='26' height='22' rx='1'/%3E%3Cpath d='M0-8v22M-13 2h26'/%3E%3C/g%3E%3Cg transform='translate(40 161) scale(0.55)' fill='none' stroke='%23ef7b86' stroke-width='2.91' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M0 0C-8-12-22-12-20-2C-18 6-6 4 0 0Z'/%3E%3Cpath d='M0 0C8-12 22-12 20-2C18 6 6 4 0 0Z'/%3E%3Cpath d='M-1 1C-5 8-9 14-12 20'/%3E%3Cpath d='M1 1C5 8 9 14 12 20'/%3E%3Ccircle r='2.5'/%3E%3C/g%3E%3Cg transform='translate(210 205)' fill='none' stroke-width='1.3'%3E%3Cpath stroke='%238fc4a2' d='M0 0C-6-4-14-3-20 2C-16 2-15 5-13 7C-10 4-7 6-6 9C-4 5-2 3 0 0Z'/%3E%3Cpath stroke='%238fc4a2' d='M0 0C6-4 14-3 20 2C16 2 15 5 13 7C10 4 7 6 6 9C4 5 2 3 0 0Z'/%3E%3Cg stroke='%23ef7b86'%3E%3Ccircle cx='-3' cy='-4' r='3'/%3E%3Ccircle cx='3' cy='-4' r='3'/%3E%3Ccircle cx='0' cy='-9' r='3'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate(110 240) scale(1)' fill='none' stroke='%23ef7b86' stroke-width='1.60' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M0 0C-8-12-22-12-20-2C-18 6-6 4 0 0Z'/%3E%3Cpath d='M0 0C8-12 22-12 20-2C18 6 6 4 0 0Z'/%3E%3Cpath d='M-1 1C-5 8-9 14-12 20'/%3E%3Cpath d='M1 1C5 8 9 14 12 20'/%3E%3Ccircle r='2.5'/%3E%3C/g%3E%3Cpath d='M30 265L38.0 265.0 M30 265L35.7 270.7 M30 265L30.0 273.0 M30 265L24.3 270.7 M30 265L22.0 265.0 M30 265L24.3 259.3 M30 265L30.0 257.0 M30 265L35.7 259.3 M30 265L33.7 266.5 M30 265L31.6 268.7 M30 265L28.5 268.7 M30 265L26.3 266.6 M30 265L26.3 263.5 M30 265L28.4 261.3 M30 265L31.5 261.3 M30 265L33.7 263.4' stroke='%238fc4a2' stroke-width='1.4' stroke-linecap='round'/%3E%3Cg transform='translate(265 232) rotate(20)' fill='none' stroke='%23ef7b86' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M0 34V0C0-9 14-9 14 0V4'/%3E%3Cpath d='M-1 28l3-3M-1 20l3-3M-1 12l3-3M-1 4l3-3M4-6l3 2M10-6l2 4'/%3E%3C/g%3E%3Cg transform='translate(175 300)' fill='none' stroke='%238fc4a2' stroke-width='1.3'%3E%3Cpath d='M0-30V-14'/%3E%3Crect x='-3' y='-14' width='6' height='4'/%3E%3Cpath d='M0-10C-10-10-12 2-6 10L0 18L6 10C12 2 10-10 0-10Z'/%3E%3Cpath d='M-9 0C-3 3 3 3 9 0M-7 7C-2 9 2 9 7 7'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");background-size:300px 300px;color:#eef5f1;font:16px/1.55 Inter,'Helvetica Neue',Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Inter,'Helvetica Neue',Arial,sans-serif;line-height:1.09;letter-spacing:-.032em;margin:0;text-wrap:balance;font-weight:600}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header.band{padding-bottom:20px}
+.top{text-align:center}
+h1{font-size:clamp(30px,4.6vw,56px);font-weight:400;white-space:nowrap}
+h1 .em{font-weight:600}
+h1 .noel{font-family:'Mountains of Christmas',cursive;font-weight:700;font-size:1.25em;color:#f2d28b;letter-spacing:0;margin-left:.08em}
+.lede{max-width:60ch;margin-inline:auto !important;color:#cfe2d8;margin:14px 0 0}
+.from{font-size:14px;color:#cfe2d8;text-align:right}
+.from b{display:block;font-size:22px;color:#fff}
+header.band{padding-top:0}
+.top{padding-top:clamp(28px,4vw,56px);position:relative}
+.door.wide .face::before,.door.wide .face::after{content:"";position:absolute;background:var(--red)}
+.door.wide .face::before{top:0;bottom:0;left:72%;width:22px;box-shadow:inset 3px 0 0 rgba(0,0,0,.08)}
+.door.wide .face::after{left:0;right:0;top:44%;height:22px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.08)}
+.door.wide.locked .face::before,.door.wide.locked .face::after{background:#c9d6cc}
+.face>span{position:relative;z-index:1}
+.bow{position:absolute;left:calc(72% + 11px);top:calc(44% + 11px);width:96px;transform:translate(-50%,-58%);z-index:2;filter:drop-shadow(0 3px 0 rgba(0,0,0,.12))}
+.door.wide.locked .bow{filter:grayscale(1) opacity(.45)}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;padding-block:8px 40px}
+.door{position:relative;aspect-ratio:1/1.05;perspective:900px;border:0;padding:0;background:none;cursor:pointer;font:inherit;color:inherit;text-align:left}
+.door.wide{grid-column:span 2;aspect-ratio:auto}
+.face,.inside{position:absolute;inset:0;border-radius:14px;padding:14px;display:flex;flex-direction:column;justify-content:space-between}
+.inside{background:var(--blue);color:#fff}
+.face{background:var(--cream);color:var(--ink);transform-origin:left center;transition:transform .7s cubic-bezier(.3,.7,.2,1);box-shadow:inset 0 0 0 1px var(--line),0 6px 0 #082519;z-index:1}
+.door.open .face{transform:rotateY(-72deg)}
+.door:hover .face{transform:rotateY(-10deg)}
+.door.open:hover .face{transform:rotateY(-72deg)}
+.door:focus-visible{outline:3px solid var(--gold);outline-offset:4px;border-radius:14px}
+.num{font-weight:600;letter-spacing:-.05em;font-variant-numeric:tabular-nums;font-size:clamp(40px,5vw,64px);line-height:.86;color:var(--red)}
+.day{font-size:13px;color:var(--muted)}
+.kind{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600}
+.kind svg{width:20px;height:20px;flex:none}
+.door.locked .face{background:#e9efe9}
+.door.locked .num{color:#9fb0a6}
+.lock{font-size:13px;color:var(--muted)}
+.inside h3{font-size:18px}
+.inside p{margin:0;font-size:14px}
+.door.last .face{background:var(--gold)}
+.door.last.locked .face{background:#e9efe9}
+
+.draw{background:rgba(255,226,77,.35);border-radius:10px;padding:10px 12px;font-size:14px;margin-top:4px}
+.noon{display:inline-flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 12px;margin-top:22px;background:var(--mark);color:var(--ink);border-radius:100px;padding:12px 22px;font-size:17px;box-shadow:0 2px 10px rgba(255,226,77,.35),inset 0 1px 0 rgba(255,255,255,.55)}
+.noon svg{width:22px;height:22px;flex:none}
+.noon b{font-weight:600;letter-spacing:-.015em}
+.noon span{font-variant-numeric:tabular-nums;color:#3a3f1a}
+.noon span:not(:empty)::before{content:"";display:inline-block;width:1px;height:14px;background:rgba(16,19,24,.3);margin-right:12px;vertical-align:-2px}
+.face>.newtag{position:absolute;top:12px;right:12px;z-index:4;background:var(--mark);color:var(--ink);font-size:13px;font-weight:600;border-radius:100px;padding:4px 10px;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.talk{margin-top:26px;padding-top:24px;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.talk h4{margin:0 0 6px;font-size:20px;font-weight:600;letter-spacing:-.02em}
+.talk p{margin:0;color:#2e3656}
+.choice{border:0;padding:0;margin:0;display:grid;gap:8px}
+.choice legend{font-size:14px;font-weight:600;margin-bottom:6px;padding:0}
+.opt{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:15px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer}
+.opt input{min-height:0;padding:0;width:18px;height:18px;flex:none;margin-top:2px;accent-color:var(--blue)}
+.sign{text-align:right;margin:-24px 0 24px;font-size:16px;color:#cfe2d8}
+.sign b{color:#fff;font-weight:600}
+.foot{border-top:1px solid #1d5a45;font-size:14px;color:#c4dccf}
+.foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+.note{font-size:13px;color:#c4dccf}
+dialog{border:0;padding:0;border-radius:18px;max-width:min(860px,calc(100vw - 24px));width:100%;background:var(--paper);color:var(--ink);max-height:calc(100svh - 24px)}
+dialog::backdrop{background:rgba(4,20,14,.75)}
+.dlg{padding:clamp(20px,4vw,40px)}
+.dhead{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:20px}
+.dhead h2{font-size:clamp(26px,4vw,40px);font-weight:400}
+.tag{font-size:14px;color:var(--red);font-weight:600;margin-bottom:6px}
+.x{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:22px;cursor:pointer;color:var(--ink)}
+.x:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.search{display:flex;align-items:center;gap:12px;border:1px solid var(--line);box-shadow:0 1px 2px rgba(16,19,24,.05),0 10px 22px -8px rgba(16,19,24,.18);border-radius:999px;padding:12px 18px;font-size:clamp(17px,2.4vw,21px);font-weight:500;background:#fff}
+.search svg{width:22px;height:22px;flex:none}
+.who{margin:14px 0 22px;color:var(--muted)}
+.mock{border:1px solid var(--line);border-radius:12px;background:#fff;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px;padding:18px}
+.crumb{font-size:13px;color:var(--serp)}
+.crt{display:inline-block;width:3px;height:1.05em;background:var(--mark);vertical-align:-.15em;margin-left:2px;animation:blink 1.15s steps(1,end) infinite}
+@keyframes blink{50%{opacity:0}}
+.mock h3{font-size:22px;margin:6px 0 10px;color:var(--blue);font-weight:500;letter-spacing:-.012em}
+.lines i{display:block;height:9px;border-radius:5px;background:#e9ecf4;margin:8px 0}
+.lines i:nth-child(3n){width:70%}
+.ad{border-radius:10px;background:var(--blue);color:#fff;padding:16px;display:flex;flex-direction:column;justify-content:space-between;min-height:170px}
+.ad small{font-size:13px;color:#b8c2ef}
+.ad b{font-size:24px;line-height:1.1;font-weight:600;letter-spacing:-.026em}
+.ad span{display:inline-block;align-self:flex-start;background:var(--mark);color:var(--ink);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px;background:#fff}
+.why{margin-top:22px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.why h4{margin:0 0 4px;font-size:15px}
+.why p{margin:0;font-size:15px;color:#2e3656}
+.cases-filter{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.cases-filter button{min-height:44px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:0 16px;font:500 15px Inter,sans-serif;cursor:pointer;color:var(--ink)}
+.cases-filter button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.cases{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.case{border:1px solid var(--line);border-radius:12px;padding:14px;background:#fff}
+.case .s{font-size:13px;color:var(--muted)}
+.case h3{font-size:19px;margin:4px 0 2px}
+.case .k{font-weight:500;letter-spacing:-.04em;font-variant-numeric:tabular-nums;font-size:34px;color:var(--blue);line-height:1;margin-top:10px;white-space:nowrap}
+.case .kl{font-size:14px}
+.case .k2{font-size:13px;color:var(--muted);margin-top:6px}
+.inv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.inv p{margin:0 0 12px}
+.inv ul{margin:0 0 12px;padding-left:18px}
+form{display:grid;gap:12px;align-content:start}
+label{display:grid;gap:4px;font-size:14px;font-weight:600}
+input,select{font:16px Inter,sans-serif;padding:10px 12px;border:1px solid #b9c2bd;border-radius:10px;background:#fff;color:var(--ink);min-height:44px}
+.btn{min-height:48px;border:0;border-radius:100px;background:var(--blue);color:#fff;font:600 16px Inter,sans-serif;box-shadow:0 2px 8px rgba(29,63,245,.4),inset 0 1px 0 rgba(255,255,255,.3);cursor:pointer;padding:0 22px}
+.out{border:1px dashed #b9c2bd;border-radius:10px;padding:12px;font-size:14px;background:#f2f4fb}
+.out a.confirm{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;width:100%}
+.out pre{white-space:pre-wrap;font:14px/1.5 Inter,sans-serif;margin:0 0 10px}
+.out .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.out button{min-height:40px;border:1px solid var(--ink);background:#fff;border-radius:999px;padding:0 14px;font:600 14px Inter,sans-serif;cursor:pointer}
+.small{font-size:13px;color:var(--muted)}
+@media(max-width:900px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:600px){h1{white-space:normal}.talk{grid-template-columns:minmax(0,1fr)}.noon{border-radius:18px;padding:12px 16px;font-size:16px}.noon span:not(:empty)::before{display:none}.bow{width:72px}.door.wide{aspect-ratio:2/1.05}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.mock,.why,.inv{grid-template-columns:minmax(0,1fr)}.face,.inside{padding:12px}}
+@media(prefers-reduced-motion:reduce){.crt{animation:none}.face{transition:none}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap top">
+    <div>
+      <h1>Le <span class="em">calendrier</span> de la famille <span class="noel">Noël</span></h1>
+      <p class="lede">Dans la famille Noël, je demande le père, la mère et tous les autres ! Décembre est leur mois le plus chargé, et leurs recherches en disent long. Chaque jour ouvré jusqu'au 24, au programme : une requête de la famille, un bilan de l'année ou une invitation à partager avec vous.</p>
+      <div class="noon" role="status"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><b>Une nouvelle case s'ouvre chaque jour à midi</b><span id="countdown"></span></div>
+    </div>
+  </div>
+</header>
+<main class="band" style="padding-top:0">
+  <div class="wrap">
+    <div class="grid" id="grid"></div>
+    <p class="sign">Pour les équipes <b>Dentsu</b> de la part de <b>While</b></p>
+    <p class="note" id="hint"></p>
+  </div>
+</main>
+<footer class="band foot">
+  <div class="wrap">
+    <span>Le search a révolutionné la conversion. Nous sommes le search du haut et du milieu de funnel.</span>
+    <span>While, décembre 2026</span>
+  </div>
+</footer>
+<dialog id="dlg" aria-labelledby="dtitle"><div class="dlg" id="dbody"></div></dialog>
+<script>
+{
+const CONTACT_EMAIL = 'camille.zedong@itswhile.com';
+const FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSdy5eOG8C2cJTT4n22TPKNBHkaZRY3bRFc5s98hXEDQecFCaw/formResponse';
+const FORM_FIELDS = {invitation:'entry.1401874323', nom:'entry.1671039345', equipe:'entry.2044354067', email:'entry.1494971010', jour:'entry.1208394229', nombre:'entry.1796563808'};
+const ICON = {
+  choc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M12 3v18"/></svg>',
+  req:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>',
+  inv:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M3 13h18M12 9v12M12 9c-2-4-7-4-6-1 .6 1.6 4 1 6 1Zm0 0c2-4 7-4 6-1-.6 1.6-4 1-6 1Z"/></svg>',
+  bil:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>'
+};
+const KIND = {req:'Requête de la famille', inv:'Invitation', bil:'Rétrospective', choc:'Case en chocolat'};
+
+const CASES = [
+  ['Banque','BforBank','Épargne, 2025','−33 %','de CPV contre l\'objectif','CPC 0,25 €, CTR 0,36 %'],
+  ['Banque','Hello bank!','Banque en ligne, Q1 2025','81 %','de complétion vidéo 30 s','Objectif 75 %, coût à la vue 0,014 €'],
+  ['Food','Kiri','Ramadan 2026','81 %','de complétion vidéo','87 % de visibilité, brand safety 99 %'],
+  ['Food','Jacquet','140 ans, Q1 2025','87 %','de complétion vidéo 15 s','Objectif 82 %, 92 % de visibilité'],
+  ['Food','Heineken','Coupe du monde et festivals, 2026','+12 pts','d\'attribution','+5 pts de mémorisation, au-dessus du benchmark Happydemics'],
+  ['Beauté','Ducray','Anaphase+, 2025','82 %','de complétion vidéo 15 s','Objectif 75 %, vCPM 9,46 €'],
+  ['Beauté','Montblanc','Parfum Explorer, 2025','76 %','de complétion vidéo 30 s','Objectif 70 %, 92 % de visibilité'],
+  ['Maison','IKEA','Ventes privées, 2025','−44 %','sous le CPV cible','CPV 2,25 €, 2 min 19 de temps passé'],
+  ['Maison','IKEA','Midsommar, 2025','94 %','de visibilité MRC','Objectif 80 %'],
+  ['Maison','Castorama','Salle de bain, été 2025','−26 %','sous le CPV cible','CPV 1,49 €'],
+  ['Tourisme','SNCF','Hiver 2025','2,68 €','par billet vendu','46 % sous la cible de 5 €'],
+  ['Tech','La Poste','Identité Numérique, 2026','0,40 €','de CPC','60 % sous la cible, CTR 0,32 %'],
+  ['Auto','DS Automobiles','Lancement DS N°7, 2026','50','domaines automobiles scorés','3 stratégies testées'],
+  ['Auto','Peugeot','B2B Belgique, 2026','2,2 M','d\'impressions pour 1 M achetées','83 % de visibilité'],
+  ['Auto','Leapmotor','YouTube, 2025','85 %','de visibilité','74 % de complétion pré-roll, CPVV 0,013 €'],
+  ['Santé','GSK','Vaccin zona, 2025','82 %','de visibilité','Objectif 70 %, complétion 15 s 73 %'],
+  ['Santé','Pfizer','Vaccin pneumocoque, 2025','74 %','de visibilité','+4 pts contre l\'objectif'],
+  ['Santé','Santé publique France','Mois sans tabac, 2026','0,25 €','de CPC','CPV 4,7 €'],
+  ['Santé','Optic 2000','Sport et santé, 2025','×4,9','de CTR contre la moyenne','CPC 70 % sous l\'objectif'],
+  ['Emploi','APEC','TPE et PME, 2025','0,35 €','de CPV','82 % sous la cible de 2 €']
+];
+
+const REQ = {
+  banque:{sector:'Banque', who:'Le Père Noël prépare la suite.', q:'où placer ses économies après 2 000 ans de service', site:'lecourrierdupole.fr › argent › retraite', title:'Fin de carrière : 5 placements pour souffler après une longue vie de travail', brand:'Boursobank', ad:'Faites travailler votre épargne, même pendant les fêtes', u:['préparer sa retraite','placements long terme','épargne en ligne','assurance vie'], how:'While place Boursobank sur les pages qui répondent à ceux qui préparent leur épargne, au moment où ils comparent.'},
+  food:{sector:'Food', who:'La Mère Noël nourrit tout l\'atelier.', q:'recette de saumon pour 400 lutins affamés', site:'cuisinedugrandnord.fr › fetes › grandes-tablees', title:'Saumon au four pour une grande tablée : la recette qui ne rate jamais', brand:'Seafood from Norway', ad:'Le saumon de Norvège, star du réveillon', u:['repas de réveillon','recettes pour grandes tablées','saumon au four','menu de fêtes'], how:'While installe la marque sur les recettes de fêtes lues par ceux qui composent le menu, avant leurs courses.'},
+  beaute:{sector:'Beauté', who:'La Mère Noël a une très longue soirée devant elle.', q:'quel rouge à lèvres choisir pour qu\'il tienne toute la nuit du 24', site:'lemagdupole.fr › beaute › maquillage', title:'Rouge à lèvres longue tenue : nos conseils pour un sourire impeccable jusqu\'à l\'aube', brand:'Shiseido', ad:'Une tenue parfaite, du dîner au dernier cadeau', u:['maquillage de fêtes','rouge à lèvres longue tenue','look de réveillon','routine soir de fête'], how:'While place Shiseido sur les pages beauté qui répondent aux questions de tenue et de look, juste avant les soirées de fin d\'année.'},
+  tourisme:{sector:'Tourisme et loisirs', who:'Toute la famille Noël a mérité des vacances.', q:'où partir après le 25 décembre', site:'escapadesdupole.fr › idees › fin-d-annee', title:'Entre Noël et le jour de l\'an : 10 destinations pour souffler en famille', brand:'Compagnie des Alpes', ad:'La montagne vous attend dès le 26', u:['vacances au ski en famille','séjour dernière minute','stations pour enfants','idées de week-end'], how:'While met la Compagnie des Alpes sur les pages d\'idées de départ, quand la décision n\'est pas encore prise.'},
+  tech:{sector:'Tech', who:'La Mère Noël en a assez d\'avoir froid aux pieds.', q:'quel chauffage pour une maison au pôle Nord sans exploser la facture', site:'maisondupole.fr › renovation › chauffage', title:'Pompe à chaleur par grand froid : ce qu\'il faut savoir avant de changer de chauffage', brand:'Panasonic', ad:'La pompe à chaleur qui garde la maison au chaud, même par −20 °C', u:['changer de chauffage','pompe à chaleur air-eau','réduire sa facture d\'énergie','aides à la rénovation'], how:'While place les pompes à chaleur Panasonic sur les guides et comparatifs lus par les propriétaires qui préparent leur changement de chauffage.'},
+  auto:{sector:'Auto', who:'Le Père Noël modernise sa tournée.', q:'remplacer son traîneau par un véhicule utilitaire', site:'routesdupole.fr › utilitaires › comparatif', title:'Véhicule utilitaire grand volume : le comparatif pour les tournées de livraison', brand:'Iveco', ad:'Le grand volume pour les plus grosses tournées', u:['utilitaire grand volume','véhicule de livraison','utilitaire électrique','flotte professionnelle'], how:'While met Iveco face aux professionnels qui comparent leurs futurs utilitaires, sur les pages d\'essais et de comparatifs.'},
+  energie:{sector:'Énergie', who:'Le Père Noël vient de recevoir la facture des illuminations.', q:'fournisseur d\'électricité verte pour illuminer tout le village', site:'maisondupole.fr › energie › fournisseurs', title:'Changer de fournisseur d\'électricité : comparer les offres vertes en 5 minutes', brand:'Plenitude', ad:'Une électricité verte pour toutes vos guirlandes', u:['changer de fournisseur d\'électricité','offre d\'électricité verte','consommation des illuminations de Noël','comparateur d\'énergie'], how:'While place Plenitude sur les pages lues par les foyers qui comparent leur fournisseur d\'énergie, au moment où la facture d\'hiver les fait réfléchir.'},
+  emploi:{sector:'Emploi', who:'Les lutins sont au chômage technique dès le 26 décembre.', q:'quel travail pour un lutin après Noël', site:'emploi-polenord.fr › reconversion › metiers-qui-recrutent', title:'Reconversion : les métiers qui recrutent toute l\'année, avec ou sans diplôme', brand:'Marine nationale', ad:'Après les cadeaux, l\'aventure : la Marine recrute', u:['reconversion professionnelle','métiers qui recrutent','emploi après une saison','s\'engager et se former'], how:'While place la Marine nationale sur les pages lues par ceux qui cherchent un nouveau métier, au moment où ils comparent les pistes.'}
+};
+
+const DOORS = [
+  {d:'2026-12-01', k:'choc', wide:true, t:'Le 1er, place au chocolat', r:choco},
+  {d:'2026-12-02', k:'bil', t:'Notre sélection de 20 campagnes', r:retro},
+  {d:'2026-12-03', k:'req', t:'Banque', r:()=>req('banque')},
+  {d:'2026-12-04', k:'inv', t:'Le goûter', r:gouter},
+  {d:'2026-12-07', k:'req', t:'Food', r:()=>req('food')},
+  {d:'2026-12-08', k:'inv', t:'Pilates reformer', r:o=>inv('pilates',o)},
+  {d:'2026-12-09', k:'req', t:'Beauté', r:()=>req('beaute')},
+  {d:'2026-12-10', k:'inv', t:'Théâtre ou comedy club', r:o=>inv('theatre',o)},
+  {d:'2026-12-11', k:'req', t:'Tourisme et loisirs', r:()=>req('tourisme')},
+  {d:'2026-12-14', k:'inv', t:'Viens choisir ta plante', r:o=>inv('truffaut',o)},
+  {d:'2026-12-15', k:'req', t:'Tech', r:()=>req('tech')},
+  {d:'2026-12-16', k:'inv', t:'Notre sélection lecture', r:o=>inv('lecture',o)},
+  {d:'2026-12-17', k:'req', t:'Énergie', r:()=>req('energie')},
+  {d:'2026-12-18', k:'inv', t:'Peinture sur céramique', r:o=>inv('ceramique',o)},
+  {d:'2026-12-21', k:'req', t:'Auto', r:()=>req('auto')},
+  {d:'2026-12-22', k:'inv', t:'Une expo ensemble', r:o=>inv('expo',o)},
+  {d:'2026-12-23', k:'req', t:'Emploi', r:()=>req('emploi')},
+  {d:'2026-12-24', k:'inv', wide:true, t:'Rendez-vous en 2027', r:o=>inv('equipe',o)}
+];
+
+const INV = {
+  pilates:{tag:'Invitation sport', title:'Une séance de pilates reformer', body:'<p>Pour bien démarrer 2027, on vous invite à une séance de pilates sur machines reformer, en petit groupe et encadrée par un professeur. Tous niveaux, débutants bienvenus.</p><p>Date et lieu envoyés aux gagnants avec les résultats.</p>', fields:[]},
+  theatre:{tag:'Invitation soirée', title:'Une soirée théâtre ou comedy club', body:'<p>On vous emmène passer une soirée à rire : une pièce de théâtre ou un plateau de stand-up dans un comedy club parisien, puis un verre pour refaire le spectacle.</p><p>Date et lieu envoyés aux gagnants avec les résultats.</p>', fields:[]},
+  lecture:{tag:'Invitation lecture', title:'Notre sélection lecture', body:'<p>On vous emmène dans une librairie, et chacun repart avec le livre qui le tente, offert par While. Un moment pour flâner entre les rayons et échanger nos coups de cœur.</p><p>Date et lieu envoyés aux gagnants avec les résultats.</p>', fields:[]},
+  ceramique:{tag:'Invitation atelier', title:'Un atelier de peinture sur céramique', body:'<p>On vous emmène dans un atelier de céramique. Chacun choisit sa pièce, tasse, assiette ou vase, et la décore à sa façon. L\'atelier se charge de la cuisson, et vous récupérez votre création quelques jours plus tard.</p><p>Date et lieu envoyés aux gagnants avec les résultats.</p>', fields:[]},
+  expo:{tag:'Invitation culture', title:'Une exposition, ensemble', body:'<p>On vous emmène voir une exposition du moment à Paris, avec une visite à plusieurs et un verre pour en parler à la sortie.</p><p>Date et lieu envoyés aux gagnants avec les résultats.</p>', fields:[]},
+  truffaut:{tag:'Invitation chez Truffaut', title:'Viens choisir ta plante', body:'<p>Un moment au vert chez Truffaut : on fait le tour des serres avec un jardinier, on prend un café, et chacun repart avec la plante de son choix pour son bureau.</p><p>Date envoyée aux gagnants avec les résultats.</p>', fields:[]},
+  equipe:{tag:'Dernière case', title:'On se retrouve en 2027', body:'<p>Pour finir, on vous propose une activité d\'équipe en 2027, Dentsu et While réunis. Dites-nous ce qui vous ferait plaisir, on organise.</p><p>Merci pour cette année passée à chercher, tester et trouver ensemble. On a déjà plein d\'univers de requêtes à vous montrer pour 2027.</p>', fields:[]}
+};
+
+const nowP = () => { const p = Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Paris',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,x.value])); return p.year+'-'+p.month+'-'+p.day+' '+p.hour+':'+p.minute; };
+const openAt = o => o.d+' '+(o.at||(o.k==='choc'?'00:00':'12:00'));
+const today = nowP().slice(0,10);
+const whenTxt = o => (o.d===today ? 'aujourd\'hui' : 'le '+fmt(o.d))+' à 12 h';
+const preview = () => location.hash === '#apercu';
+const fmt = iso => new Date(iso+'T12:00:00').toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short'});
+let opened = [];
+try { opened = JSON.parse(localStorage.getItem('while-avent') || '[]'); } catch(e) {}
+const save = () => { try { localStorage.setItem('while-avent', JSON.stringify(opened)); } catch(e) {} };
+const grid = document.getElementById('grid');
+const dlg = document.getElementById('dlg');
+const dbody = document.getElementById('dbody');
+
+function render(){
+  grid.innerHTML = DOORS.map((o,i)=>{
+    const n = +o.d.slice(8);
+    const locked = !preview() && openAt(o) > nowP();
+    const isOpen = opened.includes(o.d) && !locked;
+    return `<button class="door${o.wide?' wide':''}${o.d==='2026-12-24'?' last':''}${o.first?' first':''}${locked?' locked':''}${isOpen?' open':''}" data-i="${i}" aria-label="Case du ${fmt(o.d)}${locked?', verrouillée':''}">
+      <span class="inside"><span class="kind">${ICON[o.k]}${KIND[o.k]}</span><span><h3>${o.t}</h3><p>${isOpen?'Rouvrir la case':''}</p></span></span>
+      <span class="face">${(!preview()&&o.d===today&&!locked&&!isOpen&&o.k!=='choc')?'<span class="newtag">Nouveau</span>':''}${o.wide?`<svg class="bow" viewBox="0 0 100 72" aria-hidden="true"><path d="M46 40 L34 70 L42 66 L47 72 L52 42Z" fill="#b51e2e"/><path d="M54 40 L66 70 L58 66 L53 72 L48 42Z" fill="#c42232"/><path d="M50 34 C34 4 4 6 10 28 C15 46 38 42 50 34Z" fill="#d62839"/><path d="M50 34 C66 4 96 6 90 28 C85 46 62 42 50 34Z" fill="#d62839"/><path d="M50 34 C38 18 20 16 18 26 C26 30 40 32 50 34Z" fill="#a51d2c"/><path d="M50 34 C62 18 80 16 82 26 C74 30 60 32 50 34Z" fill="#a51d2c"/><rect x="42" y="27" width="16" height="15" rx="5" fill="#e33a4b"/></svg>`:''}<span class="num">${n}</span><span><span class="kind">${ICON[o.k]}${locked?'Encore un peu de patience':KIND[o.k]}</span><span class="${locked?'lock':'day'}">${locked?'S\'ouvre '+whenTxt(o):fmt(o.d)}</span></span></span>
+    </button>`;
+  }).join('');
+  const next = DOORS.find(o=>openAt(o)>nowP());
+  document.getElementById('hint').textContent = preview() ? 'Mode aperçu : toutes les cases sont ouvertes.' : (next ? 'Prochaine case : '+whenTxt(next).replace(/^le /,'')+'. Les cases déjà ouvertes restent disponibles jusqu\'au 24.' : 'Toutes les cases sont ouvertes. Joyeuses fêtes !');
+}
+
+grid.addEventListener('click', e=>{
+  const b = e.target.closest('.door'); if(!b) return;
+  const o = DOORS[+b.dataset.i];
+  if(b.classList.contains('locked')){ b.animate?.([{transform:'translateX(0)'},{transform:'translateX(-5px)'},{transform:'translateX(5px)'},{transform:'translateX(0)'}],{duration:260}); return; }
+  if(!opened.includes(o.d)){ opened.push(o.d); save(); }
+  b.classList.add('open');
+  setTimeout(()=>{ dbody.innerHTML = head(o) + o.r(o); bindDialog(); dlg.showModal(); }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 450);
+});
+
+function head(o){
+  return `<div class="dhead"><div><div class="tag">${fmt(o.d)}, ${KIND[o.k].toLowerCase()}</div><h2 id="dtitle">${o.k==='req'?REQ[keyOf(o)].sector+' : la requête du jour':o.t}</h2></div><button class="x" aria-label="Fermer" data-close>×</button></div>`;
+}
+function keyOf(o){ return Object.keys(REQ).find(k=>REQ[k].sector===o.t); }
+
+function req(k){
+  const r = REQ[k];
+  return `<div class="search">${ICON.req}<span>${r.q}<i class="crt"></i></span></div>
+  <p class="who">${r.who}</p>
+  <div class="mock"><div><div class="crumb">${r.site}</div><h3>${r.title}</h3><div class="lines"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+  <div class="ad"><small>Annonce ${r.brand}</small><b>${r.ad}</b><span>Découvrir</span></div></div>
+  <div class="why"><div><h4>L'univers de requêtes</h4><div class="chips">${r.u.map(x=>`<span class="chip">${x}</span>`).join('')}</div></div>
+  <div><h4>Ce que While ferait</h4><p>${r.how}</p></div></div>
+  <p class="small" style="margin-top:18px">Requête, page et annonce imaginées pour l'occasion.</p>
+  <div class="talk"><div><h4>Et si on en parlait ?</h4><p>Vous avez une problématique à creuser pour l'un de vos clients, ou vous voulez découvrir notre roadmap 2027 ? Dites-le-nous, on vous recontacte pour proposer une date.</p></div>
+  <form data-subject="Requête ${r.sector}" data-kind="talk">
+    <fieldset class="choice"><legend>Ce qui vous intéresse</legend>
+      <label class="opt"><input type="radio" name="Demande" value="Creuser une problématique client" required> Creuser une problématique pour l'un de nos clients</label>
+      <label class="opt"><input type="radio" name="Demande" value="Rendez-vous roadmap 2027"> Un rendez-vous de présentation de la roadmap 2027, à partir de janvier</label>
+    </fieldset>
+    ${idFields('t-'+k)}
+    <button class="btn" type="submit">On en parle</button><div data-out></div>
+  </form></div>`;
+}
+
+function retro(){
+  const secs = ['Tous',...new Set(CASES.map(c=>c[0]))];
+  return `<p style="margin:0 0 16px;max-width:62ch">Depuis notre création, nous avons mené plus de 500 campagnes. C'est donc plus de 500 mercis que nous adressons à nos partenaires, qui nous renouvellent leur confiance. On ne pouvait pas tout mettre, alors voici, un peu comme une liste au Père Noël, le récap de 20 campagnes de 2025 et 2026.</p>
+  <div class="cases-filter" role="group" aria-label="Filtrer par secteur">${secs.map((s,i)=>`<button type="button" data-f="${s}" aria-pressed="${i===0}">${s}</button>`).join('')}</div>
+  <div class="cases" id="cases">${cases('Tous')}</div>`;
+}
+function cases(f){
+  return CASES.filter(c=>f==='Tous'||c[0]===f).map(c=>`<div class="case"><div class="s">${c[0]}, ${c[2]}</div><h3>${c[1]}</h3><div class="k">${c[3]}</div><div class="kl">${c[4]}</div><div class="k2">${c[5].replace(/ (%|€)/g,' $1')}</div></div>`).join('');
+}
+
+function gouter(){
+  const days = ['2026-12-07','2026-12-08','2026-12-09','2026-12-10','2026-12-11','2026-12-14','2026-12-15','2026-12-16','2026-12-17','2026-12-18'];
+  return `<div class="inv"><div><p>Un après-midi de votre choix, on débarque avec le goûter pour toute l'équipe.</p><p>Choisissez le jour et dites-nous combien vous serez, on s'occupe du reste.</p><p>Livraison possible jusqu'au vendredi 18 décembre, ou en janvier si vous préférez.</p></div>
+  <form data-subject="Goûter While">
+    <label for="g-day">Jour<select id="g-day" name="Jour">${days.map(d=>`<option>${fmt(d)}</option>`).join('')}<option>En janvier, date à caler ensemble</option></select></label>
+    <label for="g-n">Nombre de gourmands<input id="g-n" name="Nombre de personnes" type="number" min="1" max="80" value="12" inputmode="numeric"></label>
+    ${idFields('g')}
+    <button class="btn" type="submit">Réserver le goûter</button><div data-out></div>
+  </form></div>`;
+}
+
+function addBiz(iso,n){ const d=new Date(iso+'T12:00:00'); while(n>0){ d.setDate(d.getDate()+1); if(d.getDay()%6) n--; } return d.toISOString().slice(0,10); }
+function choco(){
+  return `<p style="font-size:20px;max-width:52ch;margin:0 0 12px">Le 1er, on a laissé la place au calendrier en chocolat, parce qu'on sait que vous l'attendez depuis un moment :)</p><p style="max-width:52ch;margin:0">Le nôtre prend le relais : une nouvelle case chaque jour ouvré à 12 h, jusqu'au 24. Au programme, les recherches de la famille Noël, notre sélection de campagnes et des invitations à partager avec vous.</p>`;
+}
+function inv(k,o){
+  const v = INV[k];
+  const draw = true;
+  return `<div class="inv"><div><div class="tag">${v.tag}</div>${v.title!==o.t?`<h3 style="font-size:24px;margin-bottom:12px">${v.title}</h3>`:''}${v.body}</div>
+  <form data-subject="${v.title}">
+    ${v.fields.map(([l,opts],i)=>`<label for="${k}-${i}">${l}<select id="${k}-${i}" name="${l}">${opts.map(o=>`<option>${o}</option>`).join('')}</select></label>`).join('')}
+    ${idFields(k)}
+    ${draw?`<div class="draw">Places limitées : tirage au sort parmi les inscrits, résultats le lundi 4 janvier par e-mail.</div>`:''}
+    <button class="btn" type="submit">${draw?'Je tente ma chance':'Je participe'}</button><div data-out></div>
+  </form></div>`;
+}
+function idFields(p){
+  return `<label for="${p}-name">Prénom et nom<input id="${p}-name" name="Nom" required autocomplete="name"></label>
+  <label for="${p}-team">Agence ou équipe<input id="${p}-team" name="Équipe" placeholder="Carat, iProspect, dentsu X…" autocomplete="organization"></label>
+  <label for="${p}-mail">E-mail<input id="${p}-mail" name="E-mail" type="email" required autocomplete="email"></label>`;
+}
+
+function bindDialog(){
+  dbody.querySelector('[data-close]').onclick = ()=>dlg.close();
+  dbody.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{
+    dbody.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed', x===b));
+    dbody.querySelector('#cases').innerHTML = cases(b.dataset.f);
+  });
+  dbody.querySelectorAll('form').forEach(f=>f.addEventListener('submit', e=>{
+    e.preventDefault();
+    const d = Object.fromEntries(new FormData(f));
+    const q = new URLSearchParams({usp:'pp_url'});
+    q.set(FORM_FIELDS.invitation, f.dataset.subject + (d['Demande'] ? ' : '+d['Demande'] : ''));
+    q.set(FORM_FIELDS.nom, d['Nom']||'');
+    q.set(FORM_FIELDS.equipe, d['Équipe']||'');
+    q.set(FORM_FIELDS.email, d['E-mail']||'');
+    if(d['Jour']) q.set(FORM_FIELDS.jour, d['Jour']);
+    if(d['Nombre de personnes']) q.set(FORM_FIELDS.nombre, d['Nombre de personnes']);
+    q.set('submit','Submit');
+    const out = f.querySelector('[data-out]');
+    f.querySelector('button[type=submit]').hidden = true;
+    out.className = 'out';
+    out.innerHTML = '<p style="margin:0 0 10px;font-weight:600">Dernière étape : confirmez votre '+(f.dataset.kind==='talk'?'demande':'participation')+'.</p><a class="btn confirm" target="_blank" rel="noopener">Confirmer ma '+(f.dataset.kind==='talk'?'demande':'participation')+'</a><p class="small" style="margin:10px 0 0">Une page Google s\'ouvre et affiche « Votre réponse a bien été enregistrée ». Un souci ? Écrivez à <span class="mail"></span>.</p>';
+    const link = out.querySelector('a');
+    link.href = FORM_URL + '?' + q.toString();
+    out.querySelector('.mail').textContent = CONTACT_EMAIL;
+    link.addEventListener('click', ()=>{ setTimeout(()=>{ out.innerHTML = f.dataset.kind==='talk' ? '<p style="margin:0;font-weight:600">Merci, c\'est noté ! On vous recontacte très vite pour proposer une date.</p>' : '<p style="margin:0;font-weight:600">Merci, c\'est noté ! Bonne chance pour le tirage au sort.</p>'; }, 400); });
+  }));
+}
+dlg.addEventListener('click', e=>{ if(e.target===dlg) dlg.close(); });
+window.addEventListener('hashchange', render);
+const parts = () => { const p = Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Paris',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,x.value])); return Date.UTC(+p.year,+p.month-1,+p.day,+p.hour,+p.minute); };
+let lastNext = null;
+function tick(){
+  const next = DOORS.find(o=>openAt(o)>nowP());
+  const el = document.getElementById('countdown');
+  if(!next){ el.textContent = 'Toutes les cases sont ouvertes'; return; }
+  const [y,m,d] = next.d.split('-').map(Number);
+  const mins = Math.max(0, Math.round((Date.UTC(y,m-1,d,12,0) - parts())/60000));
+  const h = Math.floor(mins/60), mn = mins%60;
+  el.textContent = mins < 24*60 ? 'Prochaine case dans ' + (h ? h+' h '+String(mn).padStart(2,'0') : mn+' min') : 'Prochaine case le '+fmt(next.d);
+  if(lastNext && lastNext !== next.d) render();
+  lastNext = next.d;
+}
+render();
+tick();
+setInterval(tick, 30000);
+}
+</script>
+</body>
+</html>
