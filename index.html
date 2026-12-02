@@ -240,7 +240,9 @@ const nowP = () => { const p = Object.fromEntries(new Intl.DateTimeFormat('en-CA
 const openAt = o => o.d+' '+(o.at||(o.k==='choc'?'00:00':'12:00'));
 const today = nowP().slice(0,10);
 const whenTxt = o => (o.d===today ? 'aujourd\'hui' : 'le '+fmt(o.d))+' à 12 h';
-const preview = () => location.hash === '#apercu';
+const PREVIEW_H = 1334531948;
+const fnv = t => { let h = 0x811c9dc5; for (const c of new TextEncoder().encode(t)) h = Math.imul(h ^ c, 0x01000193) >>> 0; return h; };
+const preview = () => fnv(location.hash.slice(1)) === PREVIEW_H;
 const fmt = iso => new Date(iso+'T12:00:00').toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short'});
 let opened = [];
 try { opened = JSON.parse(localStorage.getItem('while-avent') || '[]'); } catch(e) {}
@@ -349,6 +351,7 @@ function bindDialog(){
     e.preventDefault();
     const d = Object.fromEntries(new FormData(f));
     const q = new URLSearchParams({usp:'pp_url'});
+    q.delete('usp');
     q.set(FORM_FIELDS.invitation, f.dataset.subject + (d['Demande'] ? ' : '+d['Demande'] : ''));
     q.set(FORM_FIELDS.nom, d['Nom']||'');
     q.set(FORM_FIELDS.equipe, d['Équipe']||'');
@@ -357,13 +360,25 @@ function bindDialog(){
     if(d['Nombre de personnes']) q.set(FORM_FIELDS.nombre, d['Nombre de personnes']);
     q.set('submit','Submit');
     const out = f.querySelector('[data-out]');
-    f.querySelector('button[type=submit]').hidden = true;
-    out.className = 'out';
-    out.innerHTML = '<p style="margin:0 0 10px;font-weight:600">Dernière étape : confirmez votre '+(f.dataset.kind==='talk'?'demande':'participation')+'.</p><a class="btn confirm" target="_blank" rel="noopener">Confirmer ma '+(f.dataset.kind==='talk'?'demande':'participation')+'</a><p class="small" style="margin:10px 0 0">Une page Google s\'ouvre et affiche « Votre réponse a bien été enregistrée ». Un souci ? Écrivez à <span class="mail"></span>.</p>';
-    const link = out.querySelector('a');
-    link.href = FORM_URL + '?' + q.toString();
-    out.querySelector('.mail').textContent = CONTACT_EMAIL;
-    link.addEventListener('click', ()=>{ setTimeout(()=>{ out.innerHTML = f.dataset.kind==='talk' ? '<p style="margin:0;font-weight:600">Merci, c\'est noté ! On vous recontacte très vite pour proposer une date.</p>' : '<p style="margin:0;font-weight:600">Merci, c\'est noté ! Bonne chance pour le tirage au sort.</p>'; }, 400); });
+    const btn = f.querySelector('button[type=submit]');
+    const thanks = f.dataset.kind==='talk' ? 'Merci, c\'est noté ! On vous recontacte très vite pour proposer une date.' : f.dataset.subject.startsWith('Goûter') ? 'Merci, c\'est noté ! On revient vers vous très vite pour confirmer le goûter.' : 'Merci, c\'est noté ! Bonne chance pour le tirage au sort.';
+    btn.disabled = true; btn.textContent = 'Envoi…';
+    fetch(FORM_URL, {method:'POST', mode:'no-cors', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:q.toString()})
+      .then(()=>{
+        btn.hidden = true;
+        f.querySelectorAll('input,select,textarea').forEach(x=>x.disabled=true);
+        out.className = 'out';
+        out.innerHTML = '<p style="margin:0;font-weight:600">'+thanks+'</p>';
+      })
+      .catch(()=>{
+        btn.hidden = true;
+        out.className = 'out';
+        out.innerHTML = '<p style="margin:0 0 10px;font-weight:600">La connexion a bloqué l\'envoi. Confirmez ici :</p><a class="btn confirm" target="_blank" rel="noopener">Confirmer ma '+(f.dataset.kind==='talk'?'demande':'participation')+'</a><p class="small" style="margin:10px 0 0">Un souci ? Écrivez à <span class="mail"></span>.</p>';
+        const link = out.querySelector('a');
+        link.href = FORM_URL + '?' + q.toString();
+        out.querySelector('.mail').textContent = CONTACT_EMAIL;
+        link.addEventListener('click', ()=>{ setTimeout(()=>{ out.innerHTML = '<p style="margin:0;font-weight:600">'+thanks+'</p>'; }, 400); });
+      });
   }));
 }
 dlg.addEventListener('click', e=>{ if(e.target===dlg) dlg.close(); });
